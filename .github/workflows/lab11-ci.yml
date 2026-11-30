@@ -1,0 +1,38 @@
+name: Lab 11 CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ["LAB-11/work/**", ".github/workflows/lab11-ci.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["LAB-11/work/**", ".github/workflows/lab11-ci.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: LAB-11/work
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: LAB-11/work/requirements.txt
+
+      - name: Install the libraries
+        run: pip install -r requirements.txt
+
+      - name: Run the tests
+        run: pytest -q
+
+      - name: Check the config file is valid
+        run: python -c "import yaml, pathlib; yaml.safe_load(pathlib.Path('config.yaml').read_text())"
+
+      - name: Check the model can be imported
+        run: python -c "import orders; print(orders.minutes_per_km(30, 10))"
