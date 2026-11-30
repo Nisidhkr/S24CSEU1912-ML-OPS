@@ -1,6 +1,7 @@
 name: Lab 11 CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, develop]
     paths: ["LAB-11/work/**", ".github/workflows/lab11-ci.yml"]
